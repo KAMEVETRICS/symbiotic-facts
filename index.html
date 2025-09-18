@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Symbiotic Facts</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #d4ff00;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin: 20px 0;
+      text-align: center;
+      color: #d4ff00;
+    }
+
+    .slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 20px;
+      padding: 20px;
+      width: 90%;
+    }
+
+    .card {
+      flex: 0 0 300px;
+      background: #111;
+      color: #d4ff00;
+      border: 2px solid #d4ff00;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      scroll-snap-align: center;
+      box-shadow: 0 0 10px #d4ff00;
+    }
+
+    .card:hover {
+      background: #222;
+      transform: scale(1.05);
+      transition: 0.3s;
+    }
+
+    .card-number {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #000;
+      background: #d4ff00;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>20 Interesting Facts About Symbiotic</h1>
+
+  <div class="slider" id="slider"></div>
+
+  <script>
+    const facts = [
+      "Symbiotic is a restaking protocol allowing reuse of staked assets.",
+      "It offers a modular security layer for new blockchain projects.",
+      "Separates capital (stakers) from operators (validators).",
+      "Anyone can create or join security pools permissionlessly.",
+      "Symbiotic is Ethereum-native and supports ETH and LSTs.",
+      "Users stake tokens and get restaked positions.",
+      "Staked positions are delegated to operators.",
+      "Operators who misbehave can be slashed.",
+      "Users earn rewards from multiple networks at once.",
+      "Projects can set their own slashing conditions.",
+      "Lowers cost and time to launch secure networks.",
+      "Helps bootstrap trust for new decentralized systems.",
+      "Allows composability of security like DeFi composability.",
+      "Competes with EigenLayer but more flexible.",
+      "Scales Ethereum's trust layer outward.",
+      "Is a coordination layer, not a consensus chain.",
+      "Emphasizes minimal governance.",
+      "Contracts are lightweight and modular.",
+      "Promotes open participation with no gatekeepers.",
+      "Enables a decentralized market of trust."
+    ];
+
+    const slider = document.getElementById('slider');
+
+    facts.forEach((fact, index) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<div class="card-number">${index + 1}</div><p>${fact}</p>`;
+      slider.appendChild(card);
+    });
+  </script>
+</body>
+</html>
